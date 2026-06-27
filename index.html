@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Premier Schools Exhibition (PSE)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Dynamic Sticky Header Component -->
+  <header class="pse-header" id="dynamicHeader">
+    <div class="pse-header__container">
+      <div class="pse-header__brand">
+        <!-- Main Logo placeholder utilizing image_988049.jpg -->
+        <img src="image_988049.jpg" alt="Premier Schools Exhibition" class="pse-header__logo-img">
+      </div>
+      <nav class="pse-header__nav" aria-label="Main navigation">
+        <ul class="pse-header__menu">
+          <li><a href="#schools" class="pse-header__link">Schools</a></li>
+          <li><a href="#exhibition" class="pse-header__link">Exhibitions</a></li>
+        </ul>
+        <a href="#register-form" class="pse-btn pse-btn--nav">
+          <span>REGISTER NOW</span>
+          <span class="pse-btn__arrow">↗</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+
+    <!-- Hero Section with Dual-Axis Slider Mechanics & Form Integration -->
+    <section class="pse-hero" aria-label="Introduction Banner">
+      <div class="pse-hero__container">
+        
+        <!-- Hero Text & Venue Panel -->
+        <div class="pse-hero__content">
+          <h1 class="pse-hero__headline">Discover Gurugram's<br><span class="pse-hero__headline--highlight">Top 30+ Schools</span></h1>
+          <p class="pse-hero__subheadline">ALL IN ONE PLACE</p>
+          
+          <div class="pse-hero__badge-container">
+            <div class="pse-hero__badge-info">
+              <strong>Apparel House,</strong>
+              <span>Sec 44, Gurugram</span>
+            </div>
+            <div class="pse-hero__badge-date">
+              <strong>2-3 August 2025</strong>
+              <span>Sat-Sun | 10AM - 6PM</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Image Cluster Grid: Configured with geometric vertical slots ready for image assets -->
+        <div class="pse-hero__graphics" aria-hidden="true">
+          <div class="pse-hero__capsule-col">
+            <div class="pse-hero__capsule pse-hero__capsule--size-lg">
+              <!-- Target slot for child profile asset -->
+              <img src="image_988350.jpg" alt="Student learning" class="pse-hero__graphic-img">
+            </div>
+            <div class="pse-hero__capsule pse-hero__capsule--size-sm">
+              <div class="pse-hero__graphic-placeholder"></div>
+            </div>
+          </div>
+          <div class="pse-hero__capsule-col pse-hero__capsule-col--offset">
+            <div class="pse-hero__capsule pse-hero__capsule--size-sm">
+              <div class="pse-hero__graphic-placeholder"></div>
+            </div>
+            <div class="pse-hero__capsule pse-hero__capsule--size-lg">
+              <!-- Target slot for secondary dynamic asset -->
+              <img src="image_9883a6.jpg" alt="Students walking on campus" class="pse-hero__graphic-img">
+            </div>
+          </div>
+          <div class="pse-hero__capsule-col">
+            <div class="pse-hero__capsule pse-hero__capsule--size-lg">
+              <!-- Target slot for active outdoor sports asset -->
+              <img src="image_988403.jpg" alt="Student playing football" class="pse-hero__graphic-img">
+            </div>
+            <div class="pse-hero__capsule pse-hero__capsule--size-sm">
+              <div class="pse-hero__graphic-placeholder"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Sticky Context Inline Enquire Form -->
+        <div class="pse-hero__form-wrapper" id="register-form">
+          <form class="pse-form" action="#" method="POST">
+            <h2 class="pse-form__title">Enquire Now</h2>
+            
+            <div class="pse-form__field">
+              <label for="parentName" class="visually-hidden">Parent's Name</label>
+              <input type="text" id="parentName" class="pse-form__input" placeholder="Parent's Name" required>
+            </div>
+
+            <div class="pse-form__field">
+              <label for="phoneNumber" class="visually-hidden">Phone number</label>
+              <input type="tel" id="phoneNumber" class="pse-form__input" placeholder="Phone number" required>
+            </div>
+
+            <div class="pse-form__field">
+              <label for="gradeTarget" class="visually-hidden">Which grade are you looking for?</label>
+              <input type="text" id="gradeTarget" class="pse-form__input" placeholder="Which grade are you looking for?">
+            </div>
+
+            <button type="submit" class="pse-btn pse-btn--submit">
+              <span class="pse-btn__arrow-box">↗</span>
+              <span class="pse-btn__submit-text">SUBMIT</span>
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Social Proof Metrics Ribbon Section -->
+    <section class="pse-metrics" aria-label="Exhibition impact parameters">
+      <div class="pse-metrics__container">
+        <div class="pse-metrics__item">
+          <div class="pse-metrics__value">Trusted by<br><strong>1 Million+</strong> Parents</div>
+        </div>
+        <div class="pse-metrics__item">
+          <div class="pse-metrics__value"><strong>22+ Years</strong><br>of Legacy</div>
+        </div>
+        <div class="pse-metrics__item">
+          <div class="pse-metrics__value"><strong>500+</strong><br>Participating Schools</div>
+        </div>
+        <div class="pse-metrics__item">
+          <div class="pse-metrics__value"><strong>17 Cities</strong><br>Across the Globe</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Logo Sling Animation Marquee Section -->
+    <section class="pse-logos-section">
+      <h2 class="pse-logos-section__title">Participating Schools</h2>
+      <div class="pse-logos-section__wrapper">
+        <div class="pse-logos-section__track pse-logos-section__track--ltr">
+          <div class="pse-logos-section__group">
+            <div class="pse-logos-section__card">Logo 1</div>
+            <div class="pse-logos-section__card">Logo 2</div>
+            <div class="pse-logos-section__card">Logo 3</div>
+            <div class="pse-logos-section__card">Logo 4</div>
+          </div>
+          <div class="pse-logos-section__group" aria-hidden="true">
+            <div class="pse-logos-section__card">Logo 1</div>
+            <div class="pse-logos-section__card">Logo 2</div>
+            <div class="pse-logos-section__card">Logo 3</div>
+            <div class="pse-logos-section__card">Logo 4</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Choose School Section Component -->
+    <section id="schools" class="pse-showcase" aria-label="School Categorization Options">
+      <div class="pse-showcase__container">
+        <h2 class="pse-showcase__title">Choose the School That Fits You Best</h2>
+        
+        <div class="pse-showcase__grid" id="schoolsTrack">
+          <!-- Card Item 1 Utilizing image_98842a.jpg -->
+          <article class="pse-showcase-card">
+            <div class="pse-showcase-card__image-container">
+              <img src="image_98842a.jpg" alt="Library setup" class="pse-showcase-card__img">
+            </div>
+            <div class="pse-showcase-card__content">
+              <h3 class="pse-showcase-card__headline">Pre-Schools & Early Learning Centres</h3>
+              <p class="pse-showcase-card__text">Nurturing foundational skills for toddlers and pre-primary children.</p>
+            </div>
+          </article>
+
+          <!-- Card Item 2 Utilizing image_988462.jpg -->
+          <article class="pse-showcase-card">
+            <div class="pse-showcase-card__image-container">
+              <img src="image_988462.jpg" alt="Student smiling with backpack" class="pse-showcase-card__img">
+            </div>
+            <div class="pse-showcase-card__content">
+              <h3 class="pse-showcase-card__headline">K-12 CBSE Day Schools</h3>
+              <p class="pse-showcase-card__text">Reputed schools offering complete schooling from Kindergarten to Grade 12.</p>
+            </div>
+          </article>
+
+          <!-- Additional layout placeholders for Cards 3 and 4 -->
+          <article class="pse-showcase-card">
+            <div class="pse-showcase-card__image-container">
+              <div class="pse-showcase-card__img-placeholder"></div>
+            </div>
+            <div class="pse-showcase-card__content">
+              <h3 class="pse-showcase-card__headline">Heritage to New-Age Schools</h3>
+              <p class="pse-showcase-card__text">Time-tested schools to innovative pedagogy, tech enabled, future-ready schools.</p>
+            </div>
+          </article>
+
+          <article class="pse-showcase-card">
+            <div class="pse-showcase-card__image-container">
+              <div class="pse-showcase-card__img-placeholder"></div>
+            </div>
+            <div class="pse-showcase-card__content">
+              <h3 class="pse-showcase-card__headline">International Curriculum Schools</h3>
+              <p class="pse-showcase-card__text">Offering IB, Cambridge, Finnish and other global curricula with a global learning environment.</p>
+            </div>
+          </article>
+        </div>
+        
+        <div class="pse-showcase__pagination" id="schoolsPagination"></div>
+      </div>
+    </section>
+
+    <!-- Curvature Split Banner CTA Panel Block -->
+    <section class="pse-cta-banner" aria-label="Appointment System Callout">
+      <div class="pse-cta-banner__container">
+        <div class="pse-cta-banner__left">
+          <p class="pse-cta-banner__tag">Exciting Opportunities for Parents!</p>
+          <h2 class="pse-cta-banner__title">Pre-schedule Your<br>School Appointments</h2>
+          <p class="pse-cta-banner__sub">To Avoid Rush</p>
+          <a href="#register-form" class="pse-btn pse-btn--cta">
+            <span class="pse-btn__arrow-box pse-btn__arrow-box--dark">↗</span>
+            <span class="pse-btn__cta-text">PRE-SCHEDULE NOW</span>
+          </a>
+        </div>
+        <div class="pse-cta-banner__right">
+          <div class="pse-cta-banner__image-frame">
+            <div class="pse-cta-banner__image-placeholder"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Exhibition Carousel Section with Curvature Bottom Edge Overlay System -->
+    <section id="exhibition" class="pse-exhibition" aria-label="Exhibition Highlight Elements Loop">
+      <div class="pse-exhibition__container">
+        <h2 class="pse-exhibition__title">What Makes This Exhibition a Must-Visit</h2>
+        
+        <div class="pse-exhibition__viewport">
+          <div class="pse-exhibition__track" id="exhibitionTrack">
+            
+            <div class="pse-exhibition-card">
+              <div class="pse-exhibition-card__icon">👤</div>
+              <h3 class="pse-exhibition-card__title">Interact Directly with School Heads</h3>
+              <p class="pse-exhibition-card__text">Get answers straight from the experts</p>
+            </div>
+
+            <div class="pse-exhibition-card">
+              <div class="pse-exhibition-card__icon">📋</div>
+              <h3 class="pse-exhibition-card__title">Compare Curriculum & Pedagogy</h3>
+              <p class="pse-exhibition-card__text">Understand the differences between CBSE, ICSE, IB, Cambridge, Finnish & more</p>
+            </div>
+
+            <div class="pse-exhibition-card">
+              <div class="pse-exhibition-card__icon">%</div>
+              <h3 class="pse-exhibition-card__title">Get Exclusive Fee Structures & Offers</h3>
+              <p class="pse-exhibition-card__text">Access transparent information and avail offers</p>
+            </div>
+
+            <div class="pse-exhibition-card">
+              <div class="pse-exhibition-card__icon">🏫</div>
+              <h3 class="pse-exhibition-card__title">Explore Schools Offerings</h3>
+              <p class="pse-exhibition-card__text">Preview infrastructure, co-curricular, teaching methodology and culture</p>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="pse-exhibition__controls">
+          <button class="pse-exhibition__btn" id="exhibitionPrev" aria-label="Previous">←</button>
+          <button class="pse-exhibition__btn" id="exhibitionNext" aria-label="Next">→</button>
+        </div>
+      </div>
+      
+      <!-- Precision SVG arc masking boundary overlay to emulate the curved bottom container edge layout -->
+      <div class="pse-exhibition__curve-overlay">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+          <path d="M0,0 Q720,120 1440,0 L1440,120 L0,120 Z" fill="#ffffff"></path>
+        </svg>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Comprehensive Data Information Architecture Brand Footer -->
+  <footer class="pse-footer">
+    <div class="pse-footer__container">
+      <div class="pse-footer__grid">
+        <div class="pse-footer__brand-block">
+          <img src="image_988049.jpg" alt="Premier Schools Exhibition Logo" class="pse-footer__logo-img">
+        </div>
+        <div class="pse-footer__info-block">
+          <strong>Corporate Office:</strong>
+          <p>Suite B-5, Ballygunge Park Tower, 67B Ballygunge Circular Road, Kolkata - 700019</p>
+        </div>
+        <div class="pse-footer__info-block">
+          <strong>Ahmedabad Office:</strong>
+          <p>12/AA, Swastik Chambers, Near CU Shah College, Ashram Road, Ahmedabad - 380009</p>
+        </div>
+        <div class="pse-footer__info-block">
+          <strong>Call us on</strong>
+          <p>9674805912<br>9674585012</p>
+        </div>
+      </div>
+      <div class="pse-footer__bottom">
+        <p>Copyright &copy; 2025 | All rights reserved. Premier Schools Exhibition</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

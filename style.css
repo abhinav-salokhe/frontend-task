@@ -1,0 +1,776 @@
+/* ==========================================================================
+   0. BRAND VARIABLE INJECTIONS & RESETS
+   ========================================================================== */
+:root {
+  --color-brand-purple: #2b0a5d;
+  --color-brand-purple-dark: #19033b;
+  --color-brand-purple-light: #eae3f7;
+  --color-accent-amber: #fdf2d0;
+  --color-accent-text-dark: #442a08;
+  --color-white: #ffffff;
+  --color-gray-text: #666666;
+  --font-base: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --transition-normal: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: var(--font-base);
+  scroll-behavior: smooth;
+  color: #333;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 20px;
+  background: var(--color-brand-purple-dark);
+  color: var(--color-white);
+  padding: 10px 20px;
+  z-index: 10000;
+  transition: top 0.2s ease;
+}
+.skip-link:focus { top: 20px; }
+
+/* ==========================================================================
+   1. STICKY TRANSITIONAL HEADER DESIGN
+   ========================================================================== */
+.pse-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: var(--color-white);
+  z-index: 2000;
+  padding: 24px 0;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  transition: padding 0.3s ease, background 0.3s ease;
+}
+
+/* Modifier state applied programmatically via scrolling script */
+.pse-header--scrolled {
+  padding: 10px 0;
+  background: var(--color-brand-purple-dark);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+
+.pse-header__container {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 24px;
+}
+
+.pse-header__logo-img {
+  height: 50px;
+  width: auto;
+  object-fit: contain;
+  transition: height 0.3s ease;
+}
+.pse-header--scrolled .pse-header__logo-img {
+  height: 40px;
+}
+
+.pse-header__nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.pse-header__menu {
+  display: flex;
+  list-style: none;
+  gap: 24px;
+}
+
+.pse-header__link {
+  color: var(--color-brand-purple);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  transition: var(--transition-normal);
+}
+.pse-header--scrolled .pse-header__link {
+  color: var(--color-white);
+}
+
+/* Button Structural Blueprint Base Layout */
+.pse-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  border: none;
+  border-radius: 4px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition-normal);
+}
+
+.pse-btn--nav {
+  background: var(--color-brand-purple);
+  color: var(--color-white);
+  padding: 10px 20px;
+  font-size: 13px;
+  gap: 8px;
+  border: 1px solid transparent;
+}
+.pse-header--scrolled .pse-btn--nav {
+  background: var(--color-white);
+  color: var(--color-brand-purple-dark);
+}
+
+.pse-btn__arrow {
+  font-size: 14px;
+}
+
+/* ==========================================================================
+   2. HERO AREA & DESIGN INJECTIONS
+   ========================================================================== */
+.pse-hero {
+  background: linear-gradient(135deg, var(--color-brand-purple) 0%, var(--color-brand-purple-dark) 100%);
+  padding: 160px 0 100px 0;
+  min-height: 680px;
+  overflow: hidden;
+  position: relative;
+}
+
+.pse-hero__container {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1.1fr;
+  gap: 32px;
+  align-items: center;
+  padding: 0 24px;
+}
+
+.pse-hero__content {
+  color: var(--color-white);
+}
+
+.pse-hero__headline {
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+
+.pse-hero__headline--highlight {
+  color: #f7b924;
+}
+
+.pse-hero__subheadline {
+  font-size: 16px;
+  letter-spacing: 2px;
+  opacity: 0.8;
+  margin-bottom: 32px;
+}
+
+.pse-hero__badge-container {
+  background: var(--color-accent-amber);
+  color: var(--color-accent-text-dark);
+  border-radius: 50px;
+  padding: 16px 32px;
+  display: inline-flex;
+  gap: 24px;
+  align-items: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.pse-hero__badge-info, .pse-hero__badge-date {
+  display: flex;
+  flex-direction: column;
+}
+.pse-hero__badge-info strong, .pse-hero__badge-date strong {
+  font-size: 16px;
+  font-weight: 700;
+}
+.pse-hero__badge-info span, .pse-hero__badge-date span {
+  font-size: 12px;
+  opacity: 0.9;
+}
+
+/* Graphic Vertical Capsule Structures */
+.pse-hero__graphics {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+.pse-hero__capsule-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pse-hero__capsule-col--offset {
+  transform: translateY(30px);
+}
+
+.pse-hero__capsule {
+  border-radius: 100px;
+  overflow: hidden;
+  background: rgba(255,255,255,0.1);
+  position: relative;
+}
+
+.pse-hero__capsule--size-lg {
+  width: 110px;
+  height: 220px;
+}
+
+.pse-hero__capsule--size-sm {
+  width: 110px;
+  height: 110px;
+}
+
+.pse-hero__graphic-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pse-hero__graphic-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.15), rgba(255,255,255,0.02));
+}
+
+/* Input Inline Enquire Form Panel Box */
+.pse-hero__form-wrapper {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 40px 32px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.pse-form__title {
+  color: var(--color-white);
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+.pse-form__field {
+  margin-bottom: 16px;
+}
+
+.pse-form__input {
+  width: 100%;
+  padding: 14px 18px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 6px;
+  color: var(--color-white);
+  font-size: 14px;
+  outline: none;
+  transition: var(--transition-normal);
+}
+.pse-form__input::placeholder {
+  color: rgba(255,255,255,0.6);
+}
+.pse-form__input:focus {
+  background: rgba(255,255,255,0.12);
+  border-color: rgba(255,255,255,0.4);
+}
+
+.pse-btn--submit {
+  width: 100%;
+  background: transparent;
+  border: 2px solid var(--color-white);
+  color: var(--color-white);
+  padding: 12px;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+.pse-btn--submit:hover {
+  background: var(--color-white);
+  color: var(--color-brand-purple-dark);
+}
+
+.pse-btn__arrow-box {
+  background: rgba(255,255,255,0.15);
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  font-size: 18px;
+}
+.pse-btn--submit:hover .pse-btn__arrow-box {
+  background: var(--color-brand-purple-light);
+  color: var(--color-brand-purple-dark);
+}
+
+.pse-btn__submit-text {
+  font-size: 14px;
+  letter-spacing: 1.5px;
+}
+
+/* ==========================================================================
+   3. SOCIAL PROOF METRICS SECTION
+   ========================================================================== */
+.pse-metrics {
+  background: var(--color-white);
+  padding: 40px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.pse-metrics__container {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 0 24px;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.pse-metrics__item {
+  text-align: center;
+}
+
+.pse-metrics__value {
+  font-size: 15px;
+  color: var(--color-brand-purple);
+  line-height: 1.4;
+}
+.pse-metrics__value strong {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+/* ==========================================================================
+   4. MARQUEE LOGO CONTAINER COMPONENTS
+   ========================================================================== */
+.pse-logos-section {
+  padding: 60px 0;
+  background: #fafafa;
+  text-align: center;
+}
+
+.pse-logos-section__title {
+  color: var(--color-brand-purple);
+  font-size: 26px;
+  margin-bottom: 32px;
+}
+
+.pse-logos-section__wrapper {
+  overflow: hidden;
+  width: 100%;
+}
+
+.pse-logos-section__track {
+  display: flex;
+  width: max-content;
+}
+
+.pse-logos-section__group {
+  display: flex;
+  gap: 24px;
+  padding: 0 12px;
+  animation: marqueeLeft 20s linear infinite;
+}
+
+.pse-logos-section__card {
+  width: 200px;
+  height: 90px;
+  background: var(--color-white);
+  border: 1px solid #e5e5e5;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #aaa;
+  font-weight: 600;
+}
+
+@keyframes marqueeLeft {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+
+/* ==========================================================================
+   5. CHOOSE YOUR SCHOOL INTERACTIVE FRAME
+   ========================================================================== */
+.pse-showcase {
+  padding: 80px 0;
+  background: var(--color-white);
+}
+
+.pse-showcase__container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.pse-showcase__title {
+  text-align: center;
+  color: var(--color-brand-purple);
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 48px;
+}
+
+.pse-showcase__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.pse-showcase-card {
+  background: var(--color-white);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  position: relative;
+  height: 380px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.pse-showcase-card__image-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.pse-showcase-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pse-showcase-card__img-placeholder {
+  width: 100%;
+  height: 100%;
+  background: #eee;
+}
+
+.pse-showcase-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0) 100%);
+  z-index: 2;
+}
+
+.pse-showcase-card__content {
+  position: relative;
+  z-index: 3;
+  padding: 24px;
+  color: var(--color-white);
+}
+
+.pse-showcase-card__headline {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.pse-showcase-card__text {
+  font-size: 13px;
+  opacity: 0.85;
+  line-height: 1.4;
+}
+
+.pse-showcase__pagination {
+  display: none;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+/* ==========================================================================
+   6. SPLIT CURVATURE BANNER PANEL
+   ========================================================================== */
+.pse-cta-banner {
+  background: var(--color-brand-purple-light);
+  padding: 60px 0;
+  position: relative;
+}
+
+.pse-cta-banner__container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 48px;
+}
+
+.pse-cta-banner__tag {
+  color: var(--color-brand-purple);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.pse-cta-banner__title {
+  color: var(--color-brand-purple);
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+
+.pse-cta-banner__sub {
+  font-size: 20px;
+  color: var(--color-brand-purple);
+  margin-bottom: 32px;
+  opacity: 0.8;
+}
+
+.pse-btn--cta {
+  background: transparent;
+  border: 2px solid var(--color-brand-purple);
+  color: var(--color-brand-purple);
+  padding: 12px 24px;
+  display: inline-flex;
+  gap: 16px;
+}
+.pse-btn--cta:hover {
+  background: var(--color-brand-purple);
+  color: var(--color-white);
+}
+
+.pse-btn__arrow-box--dark {
+  background: rgba(43, 10, 93, 0.1);
+  color: var(--color-brand-purple);
+}
+.pse-btn--cta:hover .pse-btn__arrow-box--dark {
+  background: rgba(255,255,255,0.2);
+  color: var(--color-white);
+}
+
+.pse-cta-banner__image-frame {
+  width: 100%;
+  height: 300px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.pse-cta-banner__image-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #d8cded 0%, #bcaad6 100%);
+}
+
+/* ==========================================================================
+   7. EXHIBITION SECTION WITH CURVED DEEP OVERLAY MASK
+   ========================================================================== */
+.pse-exhibition {
+  background: linear-gradient(180deg, var(--color-brand-purple-dark) 0%, var(--color-brand-purple) 100%);
+  padding: 100px 0 160px 0;
+  position: relative;
+}
+
+.pse-exhibition__container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.pse-exhibition__title {
+  color: var(--color-white);
+  text-align: center;
+  font-size: 32px;
+  margin-bottom: 48px;
+}
+
+.pse-exhibition__viewport {
+  overflow: hidden;
+  width: 100%;
+}
+
+.pse-exhibition__track {
+  display: flex;
+  gap: 24px;
+  transition: transform 0.4s ease;
+}
+
+.pse-exhibition-card {
+  flex: 0 0 calc(25% - 18px);
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 32px 24px;
+  color: var(--color-white);
+  min-height: 240px;
+}
+
+.pse-exhibition-card__icon {
+  font-size: 32px;
+  margin-bottom: 16px;
+}
+
+.pse-exhibition-card__title {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+.pse-exhibition-card__text {
+  font-size: 13px;
+  opacity: 0.8;
+  line-height: 1.5;
+}
+
+.pse-exhibition__controls {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.pse-exhibition__btn {
+  background: var(--color-white);
+  border: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  color: var(--color-brand-purple-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-normal);
+}
+.pse-exhibition__btn:hover {
+  background: #f7b924;
+}
+
+/* Curve Overlay Masking Element Positioning */
+.pse-exhibition__curve-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  line-height: 0;
+  z-index: 10;
+}
+
+.pse-exhibition__curve-overlay svg {
+  width: 100%;
+  height: 80px;
+}
+
+/* ==========================================================================
+   8. COMPREHENSIVE BRAND DATA FOOTER ARCHITECTURE
+   ========================================================================== */
+.pse-footer {
+  background: #110229;
+  color: var(--color-white);
+  padding: 60px 0 20px 0;
+}
+
+.pse-footer__container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.pse-footer__grid {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr 1.2fr 1fr;
+  gap: 40px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  padding-bottom: 40px;
+}
+
+.pse-footer__logo-img {
+  height: 55px;
+  object-fit: contain;
+}
+
+.pse-footer__info-block strong {
+  display: block;
+  font-size: 14px;
+  color: #f7b924;
+  margin-bottom: 12px;
+}
+
+.pse-footer__info-block p {
+  font-size: 13px;
+  opacity: 0.75;
+  line-height: 1.6;
+}
+
+.pse-footer__bottom {
+  text-align: center;
+  padding-top: 24px;
+  font-size: 12px;
+  opacity: 0.5;
+}
+
+/* ==========================================================================
+   9. MOBILE & TABLET RESPONSIVE DEVIATIONS
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .pse-hero__container { grid-template-columns: 1fr; gap: 48px; }
+  .pse-hero__graphics { display: none; }
+  .pse-showcase__grid { grid-template-columns: repeat(2, 1fr); }
+  .pse-cta-banner__container { grid-template-columns: 1fr; text-align: center; }
+  .pse-cta-banner__image-frame { display: none; }
+  .pse-footer__grid { grid-template-columns: repeat(2, 1fr); }
+  .pse-exhibition-card { flex: 0 0 calc(50% - 12px); }
+}
+
+@media (max-width: 768px) {
+  .pse-header__menu { display: none; }
+  .pse-showcase__slider-viewport { overflow: hidden; }
+  
+  .pse-showcase__grid {
+    display: flex;
+    gap: 0;
+    transition: transform 0.4s ease;
+    width: 400%;
+  }
+  .pse-showcase-card { width: 25%; flex: 0 0 25%; }
+  .pse-showcase__pagination { display: flex; }
+  
+  .pse-exhibition-card { flex: 0 0 100%; }
+  .pse-footer__grid { grid-template-columns: 1fr; text-align: center; }
+  .pse-hero__headline { font-size: 32px; }
+  .pse-hero__badge-container { flex-direction: column; border-radius: 16px; width: 100%; text-align: center; }
+}
